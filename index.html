@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8f6">
+  <title>FRESHLY — продукты с доставкой</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="eyebrow">FRESHLY MARKET</span><div class="delivery">⌖ Ташкент, Узбекистан</div></div>
+    <div class="avatar">F</div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="pill">СВЕЖЕЕ КАЖДЫЙ ДЕНЬ</span>
+        <h1>Хорошая еда.<br><em>Хороший день.</em></h1>
+        <p>Любимые продукты — просто и удобно, с доставкой до двери.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>🥑</span><span>🍊</span><span>🍏</span></div>
+    </section>
+    <label class="search">⌕ <input id="search" type="search" placeholder="Найти продукты"></label>
+    <section class="section">
+      <div class="section-head"><h2>Категории</h2></div>
+      <div class="categories" id="categories">
+        <button class="chip active" data-category="Все">Все</button>
+        <button class="chip" data-category="Фрукты">🍎 Фрукты</button>
+        <button class="chip" data-category="Овощи">🥑 Овощи</button>
+        <button class="chip" data-category="Молочные продукты">🥛 Молочное</button>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>Популярное</h2><span id="product-count" class="muted"></span></div>
+      <div id="products" class="products"><div class="loading">Загружаем свежие продукты…</div></div>
+    </section>
+  </main>
+  <button class="cart-dock" id="open-cart">
+    <span class="cart-icon">🛍</span><span class="cart-label"><small id="cart-count">0 товаров</small><strong id="cart-total">0 сум</strong></span><span class="cart-cta">Корзина <b>→</b></span>
+  </button>
+  <div class="overlay hidden" id="cart-modal">
+    <section class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><h2>Ваша корзина</h2><button class="icon-btn" id="close-cart">✕</button></div>
+      <div id="cart-items" class="cart-items"><p class="muted">Корзина пока пуста</p></div>
+      <div class="total-line"><span>Итого</span><strong id="modal-total">0 сум</strong></div>
+      <form id="checkout-form" class="checkout">
+        <h3>Доставка</h3>
+        <input id="customer-name" required minlength="2" maxlength="100" placeholder="Ваше имя">
+        <input id="customer-phone" required type="tel" minlength="7" maxlength="20" placeholder="Номер телефона">
+        <textarea id="customer-address" required minlength="5" maxlength="300" placeholder="Адрес доставки"></textarea>
+        <button class="submit-btn" type="submit">Подтвердить заказ</button>
+        <p class="fineprint">Оплата и доставка согласовываются после подтверждения заказа.</p>
+      </form>
+    </section>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
